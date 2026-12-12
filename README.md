@@ -1,0 +1,87 @@
+# japan-angya-map
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-f5a9c7.svg)](./LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-9ec5f8.svg)](#quick-start)
+[![GitHub Pages Ready](https://img.shields.io/badge/Deploy-GitHub%20Pages-f6c758.svg)](#quick-start)
+
+A lightweight, zero-dependency, data-driven **47-Prefecture Japan Travel & Nationwide Angya (全国行脚) Map** template. Edit a single file (`data.js`) and deploy straight to GitHub Pages.
+
+- **Live Demo:** [saigyouji.me/travel.html](https://saigyouji.me/travel.html)
+
+## Features
+
+- **Interactive 47-Prefecture SVG Map** — Hover tooltips, gold cleared highlights, and click-to-inspect detail panel.
+- **Regional Progress Bars** — Automatic completion counters for all 6 regions (Hokkaido & Tohoku, Kanto, Chubu & Hokuriku, Kansai, Chugoku & Shikoku, Kyushu & Okinawa).
+- **Trilingual UI (`EN` / `中文` / `日本語`)** — Built-in language switcher plus `?lang=en|zh|ja` direct URL support.
+- **Dark & Light Themes** — Glassmorphism cards with customizable CSS variables in `styles.css`.
+- **Photo Lightbox** — Attach optional travel or arcade photos per prefecture.
+- **Zero Build Step** — Pure HTML, CSS, and vanilla JavaScript. Works locally or on any static host.
+
+## Quick Start
+
+1. Click **Use this template** (or fork this repository) on GitHub.
+2. Edit **`data.js`** to customize `brand` and your `visited` prefectures (codes `1`–`47`):
+
+```js
+visited: {
+  13: {
+    date: "Tokyo",
+    note: {
+      en: "Neon nights and arcade lights.",
+      zh: "霓虹夜色与机厅灯光。",
+      ja: "ネオンの夜とゲーセンの明かり。"
+    },
+    photos: [
+      // { src: "./photos/tokyo.jpg", caption: "Akihabara" }
+    ]
+  }
+}
+```
+
+3. Enable **Settings → Pages → Deploy from branch (`main` / root)** to publish your map.
+
+## Theme Customization
+
+Open `styles.css` and adjust the CSS custom properties under `[data-theme="dark"]` and `[data-theme="light"]`:
+
+- `--accent` — Primary highlight and active language pill color
+- `--gold` — Visited prefecture fill and progress bar accent
+- `--bg` / `--surface` — Background and glass card surface
+
+## Prefecture Codes (JIS X 0401)
+
+<details>
+<summary>Show all 47 prefecture codes (1–47)</summary>
+
+| Code | English | 日本語 | Code | English | 日本語 |
+| ---: | :--- | :--- | ---: | :--- | :--- |
+| 1 | Hokkaido | 北海道 | 25 | Shiga | 滋賀県 |
+| 2 | Aomori | 青森県 | 26 | Kyoto | 京都府 |
+| 3 | Iwate | 岩手県 | 27 | Osaka | 大阪府 |
+| 4 | Miyagi | 宮城県 | 28 | Hyogo | 兵庫県 |
+| 5 | Akita | 秋田県 | 29 | Nara | 奈良県 |
+| 6 | Yamagata | 山形県 | 30 | Wakayama | 和歌山県 |
+| 7 | Fukushima | 福島県 | 31 | Tottori | 鳥取県 |
+| 8 | Ibaraki | 茨城県 | 32 | Shimane | 島根県 |
+| 9 | Tochigi | 栃木県 | 33 | Okayama | 岡山県 |
+| 10 | Gunma | 群馬県 | 34 | Hiroshima | 広島県 |
+| 11 | Saitama | 埼玉県 | 35 | Yamaguchi | 山口県 |
+| 12 | Chiba | 千葉県 | 36 | Tokushima | 徳島県 |
+| 13 | Tokyo | 東京都 | 37 | Kagawa | 香川県 |
+| 14 | Kanagawa | 神奈川県 | 38 | Ehime | 愛媛県 |
+| 15 | Niigata | 新潟県 | 39 | Kochi | 高知県 |
+| 16 | Toyama | 富山県 | 40 | Fukuoka | 福岡県 |
+| 17 | Ishikawa | 石川県 | 41 | Saga | 佐賀県 |
+| 18 | Fukui | 福井県 | 42 | Nagasaki | 長崎県 |
+| 19 | Yamanashi | 山梨県 | 43 | Kumamoto | 熊本県 |
+| 20 | Nagano | 長野県 | 44 | Oita | 大分県 |
+| 21 | Gifu | 岐阜県 | 45 | Miyazaki | 宮崎県 |
+| 22 | Shizuoka | 静岡県 | 46 | Kagoshima | 鹿児島県 |
+| 23 | Aichi | 愛知県 | 47 | Okinawa | 沖縄県 |
+| 24 | Mie | 三重県 | | | |
+
+</details>
+
+## License
+
+MIT — see [LICENSE](./LICENSE).
