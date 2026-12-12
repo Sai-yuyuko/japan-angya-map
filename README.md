@@ -106,7 +106,7 @@ Open `styles.css` and edit the CSS custom properties under `[data-theme="dark"]`
 
 ## Credits & Data Sources
 
-- **Japan 47-Prefecture SVG Map (`japan-map-svg.js`):** Derived from [geolonia/japanese-prefectures](https://github.com/geolonia/japanese-prefectures) by [Geolonia](https://geolonia.com/), licensed under the **MIT License**.
+- **Japan 47-Prefecture SVG Map (`japan-map-svg.js`):** Derived from [geolonia/japanese-prefectures](https://github.com/geolonia/japanese-prefectures) by [Geolonia](https://geolonia.com/), licensed under the **MIT License** (see [NOTICE](./NOTICE) for full copyright and license text).
 
 ## License
 
