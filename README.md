@@ -1,10 +1,12 @@
 # japan-angya-map
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-f5a9c7.svg)](./LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-9ec5f8.svg)](#quick-start)
+[![Zero Build](https://img.shields.io/badge/Build-Zero%20Build%20%2F%20No%20npm-9ec5f8.svg)](#quick-start)
 [![GitHub Pages Ready](https://img.shields.io/badge/Deploy-GitHub%20Pages-f6c758.svg)](#quick-start)
 
-A lightweight, zero-dependency, data-driven **47-Prefecture Japan Travel & Nationwide Angya (全国行脚) Map** template. Edit a single file (`data.js`) and deploy straight to GitHub Pages.
+A lightweight, **zero-build, zero-npm-dependency**, data-driven **47-Prefecture Japan Travel & Nationwide Angya (全国行脚) Map** template. Edit a single file (`data.js`) and deploy straight to GitHub Pages (works out of the box on both root domains and `/<repo>/` subpaths).
+
+![japan-angya-map preview](./assets/preview.png)
 
 - **Live Demo:** [saigyouji.me/travel.html](https://saigyouji.me/travel.html)
 
@@ -15,12 +17,12 @@ A lightweight, zero-dependency, data-driven **47-Prefecture Japan Travel & Natio
 - **Trilingual UI (`EN` / `中文` / `日本語`)** — Built-in language switcher plus `?lang=en|zh|ja` direct URL support.
 - **Dark & Light Themes** — Glassmorphism cards with customizable CSS variables in `styles.css`.
 - **Photo Lightbox** — Attach optional travel or arcade photos per prefecture.
-- **Zero Build Step** — Pure HTML, CSS, and vanilla JavaScript. Works locally or on any static host.
+- **Subpath-Safe Static Files** — Pure HTML, CSS, and vanilla JavaScript using relative `./` paths; works locally or on any static host.
 
 ## Quick Start
 
 1. Click **Use this template** (or fork this repository) on GitHub.
-2. Edit **`data.js`** to customize `brand` and your `visited` prefectures (codes `1`–`47`):
+2. Edit **`data.js`** to customize `brand` and your `visited` prefectures (JIS X 0401 codes `1`–`47`):
 
 ```js
 visited: {
@@ -38,20 +40,40 @@ visited: {
 }
 ```
 
+> **Photo Privacy & Performance Tip:** Before committing photos to a public repository, strip EXIF GPS location metadata, resize/compress images for fast loading, and only include photos you own or have permission to publish.
+
 3. Enable **Settings → Pages → Deploy from branch (`main` / root)** to publish your map.
 
-## Theme Customization
+## Customization
 
-Open `styles.css` and adjust the CSS custom properties under `[data-theme="dark"]` and `[data-theme="light"]`:
+### Theme Colors
+
+Open `styles.css` and edit the CSS custom properties under `[data-theme="dark"]` and `[data-theme="light"]`:
 
 - `--accent` — Primary highlight and active language pill color
 - `--gold` — Visited prefecture fill and progress bar accent
 - `--bg` / `--surface` — Background and glass card surface
+- `--map-unvisited` / `--map-stroke` — Unvisited prefecture fill and border color
+
+### Adding a New Language
+
+1. Add your language code (e.g. `ko`) to `prefectures`, `visited[code].note`, and `i18n` inside `data.js`.
+2. Add a matching `<button class="lang-btn" type="button" data-lang="ko">한국어</button>` inside `.lang-switch` in `index.html`.
+
+### External Fonts
+
+`index.html` optionally loads `Inter` and `Noto Sans SC` from Google Fonts (`fonts.googleapis.com`) with a clean system-font fallback. If you prefer a 100% offline/self-hosted setup with zero external requests, simply remove the three Google Fonts `<link>` lines in `index.html`.
+
+## Browser Support & Known Limitations
+
+- **Supported Browsers:** Modern desktop and mobile versions of Chrome, Edge, Firefox, and Safari.
+- **Accessibility:** Keyboard navigation (`tabindex` / arrow keys) and per-prefecture ARIA labels on individual SVG `<g>` regions are not yet implemented. Contributions are welcome.
+- **Data Storage:** All visit records are static in `data.js`; visitors cannot save edits back to the repository from the browser.
 
 ## Prefecture Codes (JIS X 0401)
 
 <details>
-<summary>Show all 47 prefecture codes (1–47)</summary>
+<summary>Show all 47 prefecture codes (1–47, verified against SVG data-code attributes)</summary>
 
 | Code | English | 日本語 | Code | English | 日本語 |
 | ---: | :--- | :--- | ---: | :--- | :--- |
@@ -81,6 +103,10 @@ Open `styles.css` and adjust the CSS custom properties under `[data-theme="dark"
 | 24 | Mie | 三重県 | | | |
 
 </details>
+
+## Credits & Data Sources
+
+- **Japan 47-Prefecture SVG Map (`japan-map-svg.js`):** Derived from [geolonia/japanese-prefectures](https://github.com/geolonia/japanese-prefectures) by [Geolonia](https://geolonia.com/), licensed under the **MIT License**.
 
 ## License
 
