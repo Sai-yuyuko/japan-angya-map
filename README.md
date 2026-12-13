@@ -16,6 +16,7 @@ A lightweight, **zero-build, zero-npm-dependency**, data-driven **47-Prefecture 
 - **Regional Progress Bars** — Automatic completion counters for all 6 regions (Hokkaido & Tohoku, Kanto, Chubu & Hokuriku, Kansai, Chugoku & Shikoku, Kyushu & Okinawa).
 - **Trilingual UI (`EN` / `中文` / `日本語`)** — Built-in language switcher plus `?lang=en|zh|ja` direct URL support.
 - **Dark & Light Themes** — Glassmorphism cards with customizable CSS variables in `styles.css`.
+- **Path2D PNG Share Card (`share-card.js`)** — Client-side high-DPI (`2×`) PNG card export (`1200×630` landscape & `1080×1080` square) in Dark/Light themes with Web Share API support on mobile, privacy-safe (counts & map outline only), and built-in Geolonia MIT attribution.
 - **Photo Lightbox** — Attach optional travel or arcade photos per prefecture.
 - **Subpath-Safe Static Files** — Pure HTML, CSS, and vanilla JavaScript using relative `./` paths; works locally or on any static host.
 
@@ -59,6 +60,24 @@ Open `styles.css` and edit the CSS custom properties under `[data-theme="dark"]`
 
 1. Add your language code (e.g. `ko`) to `prefectures`, `visited[code].note`, and `i18n` inside `data.js`.
 2. Add a matching `<button class="lang-btn" type="button" data-lang="ko">한국어</button>` inside `.lang-switch` in `index.html`.
+
+### Share Card Configuration
+
+Edit `shareCard` in `data.js` to customize the exported PNG footer credit and default aspect ratio:
+
+```js
+shareCard: {
+  signature: "Your Name",   // Optional prefix before siteHost
+  siteHost: "example.com",  // Defaults to current hostname
+  defaultSize: "landscape"  // "landscape" (1200x630) or "square" (1080x1080)
+}
+```
+
+Unit tests for the SVG parser, layout math, and regional counters can be run with Node's built-in test runner (no `npm install` needed):
+
+```bash
+node --test test/share-card.test.js
+```
 
 ### External Fonts
 

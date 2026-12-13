@@ -6,6 +6,11 @@
 window.ANGYA_DATA = {
   brand: "Japan Angya Map",
   defaultLang: "en",
+  shareCard: {
+    signature: "",            // Optional credit prefix on exported PNG (e.g. "Your Name")
+    siteHost: "",             // Defaults to current hostname or "japan-angya-map"
+    defaultSize: "landscape"  // "landscape" (1200x630) or "square" (1080x1080)
+  },
 
   // All 47 Japanese Prefectures (JIS X 0401 codes 1..47)
   prefectures: {
@@ -113,7 +118,13 @@ window.ANGYA_DATA = {
       unvisitedBadge: "UNVISITED",
       noNoteUnvisited: "Not visited yet — saving this prefecture for a future trip!",
       regionsTitle: "REGIONAL PROGRESS",
-      visitedListTitle: "CLEARED PREFECTURES"
+      visitedListTitle: "CLEARED PREFECTURES",
+      shareBtn: "Share Card",
+      shareModalTitle: "Generate Share Card",
+      shareDark: "Dark",
+      shareLight: "Light",
+      shareDownload: "Download PNG",
+      shareNative: "Share Image"
     },
     zh: {
       siteTitle: "日本 47 都道府县全国行脚地图",
@@ -128,7 +139,13 @@ window.ANGYA_DATA = {
       unvisitedBadge: "未造访",
       noNoteUnvisited: "还没有去过这里——留给下一次出发！",
       regionsTitle: "各区域进度",
-      visitedListTitle: "已点亮地区"
+      visitedListTitle: "已点亮地区",
+      shareBtn: "生成分享图",
+      shareModalTitle: "生成全国行脚分享图",
+      shareDark: "深色主题",
+      shareLight: "浅色主题",
+      shareDownload: "下载 PNG",
+      shareNative: "分享图片"
     },
     ja: {
       siteTitle: "日本47都道府県 全国行脚マップ",
@@ -143,7 +160,13 @@ window.ANGYA_DATA = {
       unvisitedBadge: "未訪問",
       noNoteUnvisited: "まだ未訪問のエリアです。次の旅の候補に！",
       regionsTitle: "エリア別達成度",
-      visitedListTitle: "クリア済み都道府県"
+      visitedListTitle: "クリア済み都道府県",
+      shareBtn: "シェア画像",
+      shareModalTitle: "全国行脚シェア画像",
+      shareDark: "ダーク",
+      shareLight: "ライト",
+      shareDownload: "PNG を保存",
+      shareNative: "画像を共有"
     }
   }
 };

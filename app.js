@@ -177,6 +177,12 @@
     setText("legend-unvisited", loc.legendUnvisited);
     setText("regions-title", loc.regionsTitle);
     setText("chips-title", loc.visitedListTitle);
+    setText("share-card-open", loc.shareBtn || "Share Card");
+    setText("share-modal-title", loc.shareModalTitle || "Share Card");
+    setText("share-theme-dark", loc.shareDark || "Dark");
+    setText("share-theme-light", loc.shareLight || "Light");
+    setText("share-download-btn", loc.shareDownload || "Download PNG");
+    setText("share-native-btn", loc.shareNative || "Share");
 
     const count = visitedCodes.length;
     const pct = ((count / 47) * 100).toFixed(1);
@@ -256,7 +262,130 @@
   function closeLightbox() { if (lightbox) lightbox.hidden = true; }
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
   if (lightbox) lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+  // Share Card Modal (Path2D Canvas PNG export & Web Share)
+  const shareApi = window.AngyaShareCard;
+  const shareCfg = data.shareCard || {};
+  const shareOpenBtn = document.getElementById("share-card-open");
+  const shareModal = document.getElementById("share-modal");
+  const shareCloseBtn = document.getElementById("share-modal-close");
+  const shareCanvas = document.getElementById("share-card-canvas");
+  const shareDownloadBtn = document.getElementById("share-download-btn");
+  const shareNativeBtn = document.getElementById("share-native-btn");
+  let shareSize = shareCfg.defaultSize === "square" ? "square" : "landscape";
+  let shareTheme = "dark";
+  let shareParsedMap = null;
+  let shareLastFocused = null;
+
+  function canUseFileShare() {
+    if (typeof File === "undefined" || !navigator || typeof navigator.canShare !== "function") return false;
+    try {
+      const dummy = new File([new Uint8Array([0])], "angya.png", { type: "image/png" });
+      return navigator.canShare({ files: [dummy] });
+    } catch {
+      return false;
+    }
+  }
+
+  async function renderSharePreview() {
+    if (!shareApi || !shareCanvas) return;
+    if (!shareParsedMap && window.JAPAN_MAP_SVG) {
+      shareParsedMap = shareApi.parseJapanMapSvg(window.JAPAN_MAP_SVG);
+    }
+    shareCanvas.classList.toggle("is-square", shareSize === "square");
+    const host = shareCfg.siteHost || (window.location && window.location.host) || "japan-angya-map";
+    await shareApi.renderShareCardToCanvas(shareCanvas, {
+      parsedMap: shareParsedMap,
+      svgString: window.JAPAN_MAP_SVG,
+      visitedCodes,
+      regions: REGIONS,
+      theme: shareTheme,
+      lang: currentLang,
+      size: shareSize,
+      signature: shareCfg.signature || "",
+      siteHost: host
+    });
+  }
+
+  function syncShareToggleButtons() {
+    document.querySelectorAll("[data-size]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.size === shareSize);
+    });
+    document.querySelectorAll("[data-card-theme]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.cardTheme === shareTheme);
+    });
+  }
+
+  function openShareModal() {
+    if (!shareModal || !shareApi) return;
+    shareLastFocused = document.activeElement;
+    shareTheme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    syncShareToggleButtons();
+    if (shareNativeBtn) shareNativeBtn.hidden = !canUseFileShare();
+    shareModal.hidden = false;
+    renderSharePreview();
+    requestAnimationFrame(() => shareCloseBtn && shareCloseBtn.focus());
+  }
+
+  function closeShareModal() {
+    if (!shareModal || shareModal.hidden) return;
+    shareModal.hidden = true;
+    if (shareLastFocused && document.contains(shareLastFocused) && typeof shareLastFocused.focus === "function") {
+      shareLastFocused.focus();
+    }
+  }
+
+  if (shareOpenBtn) shareOpenBtn.addEventListener("click", openShareModal);
+  if (shareCloseBtn) shareCloseBtn.addEventListener("click", closeShareModal);
+  if (shareModal) {
+    shareModal.addEventListener("click", (e) => {
+      if (e.target === shareModal) closeShareModal();
+    });
+  }
+
+  document.querySelectorAll("[data-size]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      shareSize = btn.dataset.size === "square" ? "square" : "landscape";
+      syncShareToggleButtons();
+      renderSharePreview();
+    });
+  });
+
+  document.querySelectorAll("[data-card-theme]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      shareTheme = btn.dataset.cardTheme === "light" ? "light" : "dark";
+      syncShareToggleButtons();
+      renderSharePreview();
+    });
+  });
+
+  if (shareDownloadBtn && shareApi && shareCanvas) {
+    shareDownloadBtn.addEventListener("click", async () => {
+      await renderSharePreview();
+      const blob = await shareApi.canvasToPngBlob(shareCanvas);
+      const filename = shareApi.buildShareFilename(visitedCodes.length, 47, shareSize);
+      shareApi.downloadPngBlob(blob, filename);
+    });
+  }
+
+  if (shareNativeBtn && shareApi && shareCanvas) {
+    shareNativeBtn.addEventListener("click", async () => {
+      await renderSharePreview();
+      const blob = await shareApi.canvasToPngBlob(shareCanvas);
+      const filename = shareApi.buildShareFilename(visitedCodes.length, 47, shareSize);
+      await shareApi.shareOrDownloadPng(blob, filename, {
+        title: getLoc().title || "Japan Angya Map",
+        text: `${visitedCodes.length} / 47`
+      });
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeLightbox();
+      closeShareModal();
+    }
+  });
 
   renderPage();
 })();
